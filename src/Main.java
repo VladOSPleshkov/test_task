@@ -49,13 +49,17 @@ public class Main {
         }
         GameSync sync = new GameSync();
 
-        Field myField = new Field();
+        if (playerIndex == 0) {
+            sync.reset();
+        } else if (!sync.gameExists()) {
+            System.out.println("сначала запустите игрока 0.");
+            return;
+        }
+
+        Field myField = buildField();
         //поле противника - только для отслеживания выстрелов
         Field opponentTracking = new Field();
 
-
-        System.out.println("\nРасставьте свои корабли.");
-        //placeShips(myField);
         sync.signalReady(playerIndex, name);
         System.out.println("Ожидайте, пока второй игрок расставит корабли...");
 
